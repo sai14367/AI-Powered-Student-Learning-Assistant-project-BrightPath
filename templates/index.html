@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6fd">
+  <title>BrightPath — Student Learning Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <button class="backdrop" id="backdrop" aria-label="Close sidebar" hidden></button>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Student profile and conversation history">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><span>✦</span></div>
+        <div><div class="brand-name">BrightPath<span>.</span></div><div class="brand-subtitle">Learning assistant</div></div>
+        <button id="close-sidebar" class="icon-button close-sidebar" type="button" aria-label="Close sidebar">×</button>
+      </div>
+      <section class="profile">
+        <h2>Student profile</h2>
+        <form id="profile-form">
+          <label for="student-name">Student name</label>
+          <input id="student-name" name="name" placeholder="e.g. Anjali" maxlength="60" autocomplete="off" required>
+          <label for="student-grade">Grade</label>
+          <select id="student-grade" name="grade" required>
+            <option value="" disabled selected>Select grade</option>
+            {% for grade in range(1, 13) %}
+            <option value="{{ grade }}">Grade {{ grade }}</option>
+            {% endfor %}
+          </select>
+          <button class="primary full" id="new-chat" type="submit"><span aria-hidden="true">＋</span> New conversation</button>
+        </form>
+      </section>
+      <section class="history-section">
+        <div class="section-heading"><h2>Conversations</h2><span id="history-count" class="history-count">0</span></div>
+        <div id="history" class="history-list" aria-label="Previous conversations"></div>
+      </section>
+      <div class="sidebar-footer"><span class="tiny-star" aria-hidden="true">✦</span><span>History is saved for this browser.</span></div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="top-left">
+          <button id="open-sidebar" class="icon-button open-sidebar" type="button" aria-label="Open profile and conversations" aria-expanded="false">☰</button>
+          <div class="header-icon" aria-hidden="true">✦</div>
+          <div><h1>Learning assistant</h1><div class="header-subtitle" id="active-student">Choose your name and grade</div></div>
+        </div>
+        <div class="status-pill" id="provider-status"><span class="status-dot"></span><span id="provider-label">Connecting…</span></div>
+      </header>
+      <div class="mode-banner" id="mode-banner" hidden></div>
+      <div class="chat-scroll" id="chat-scroll" aria-label="Conversation">
+        <div class="chat-inner">
+          <section class="welcome" id="welcome">
+            <div class="welcome-mark" aria-hidden="true">✦<span>✧</span></div>
+            <h2 id="welcome-title">What are we learning today?</h2>
+            <p id="welcome-copy">Choose your name and grade to start a conversation. Get simple explanations, helpful examples, and little challenges.</p>
+            <button id="setup-profile" class="secondary" type="button">Set up your student profile</button>
+            <div class="suggestions" id="suggestions" aria-label="Suggested questions">
+              <button class="suggestion" type="button" data-question="Explain gravity."><span class="topic-icon purple" aria-hidden="true">↓</span><span><strong>Why do things fall?</strong><small>Explore gravity</small></span><span class="suggestion-arrow" aria-hidden="true">↗</span></button>
+              <button class="suggestion" type="button" data-question="Explain photosynthesis."><span class="topic-icon green" aria-hidden="true">☀</span><span><strong>How do plants make food?</strong><small>Explore photosynthesis</small></span><span class="suggestion-arrow" aria-hidden="true">↗</span></button>
+              <button class="suggestion" type="button" data-question="Explain fractions with an example."><span class="topic-icon amber" aria-hidden="true">½</span><span><strong>What are fractions?</strong><small>Learn with an example</small></span><span class="suggestion-arrow" aria-hidden="true">↗</span></button>
+              <button class="suggestion" type="button" data-question="Explain the water cycle."><span class="topic-icon blue" aria-hidden="true">≈</span><span><strong>Where does rain come from?</strong><small>Explore the water cycle</small></span><span class="suggestion-arrow" aria-hidden="true">↗</span></button>
+            </div>
+          </section>
+          <div id="messages" class="messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+          <div id="typing" class="message assistant" hidden role="status" aria-live="polite">
+            <div class="avatar assistant-avatar" aria-hidden="true">✦</div>
+            <div class="message-body"><div class="message-meta">BrightPath</div><div class="typing-bubble"><span></span><span></span><span></span><b>Preparing your explanation…</b></div></div>
+          </div>
+        </div>
+      </div>
+      <footer class="composer-wrap">
+        <div class="composer-inner">
+          <div id="error" class="error" role="alert" hidden></div>
+          <form id="chat-form" class="composer">
+            <label class="sr-only" for="question">Your question</label>
+            <textarea id="question" name="question" rows="2" maxlength="1500" placeholder="Ask a question about anything you're learning…" disabled required></textarea>
+            <div class="composer-bottom">
+              <span id="composer-hint">Start a conversation to ask a question.</span>
+              <button id="send" class="send-button" type="submit" disabled aria-label="Send question">Send <span aria-hidden="true">↑</span></button>
+            </div>
+          </form>
+          <p class="privacy-note">Use a first name only. Don't share personal information in your questions. AI can make mistakes.</p>
+        </div>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
